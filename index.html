@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <meta name="description" content="Aditya Kshirsagar, Business Analyst in Ireland. SQL, Power BI, Tableau, Python." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // apply saved theme before paint
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a id="resumeBtn" class="resume-btn" download>
+    <span class="resume-tab">RESUME</span>
+    <span class="resume-panel"><b>⬇ Download Resume</b><small>PDF</small></span>
+  </a>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="crumb">portfolio / <b id="crumbUser"></b> / dashboard</div>
+    <div class="top-right">
+      <div id="badges" class="badges"></div>
+      <span class="clock" id="clock">--:--:--</span>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-left reveal">
+        <div class="tag" id="profileTag"></div>
+        <h1 class="name"><span id="firstName"></span><br /><span class="grad" id="lastName"></span></h1>
+        <p class="role" id="role"></p>
+        <p class="bio" id="bio"></p>
+        <div class="chips" id="chips"></div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>bash</span></div>
+        <pre id="terminal"></pre>
+      </div>
+    </section>
+
+    <!-- ============ KPIs ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>KEY PERFORMANCE INDICATORS</h2><span class="count" id="kpiCount"></span></div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <!-- ============ CHARTS ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>PERFORMANCE ANALYTICS</h2><span class="count">4 CHARTS</span></div>
+      <div class="charts">
+        <div class="chart-card"><div class="chart-head"><div><h3 id="c1t"></h3><small id="c1s"></small></div><span class="ctype">BAR</span></div><canvas id="chartBar"></canvas></div>
+        <div class="chart-card"><div class="chart-head"><div><h3 id="c2t"></h3><small id="c2s"></small></div><span class="ctype">RADAR</span></div><canvas id="chartRadar"></canvas></div>
+        <div class="chart-card"><div class="chart-head"><div><h3 id="c3t"></h3><small id="c3s"></small></div><span class="ctype">DONUT</span></div><canvas id="chartDonut"></canvas></div>
+        <div class="chart-card"><div class="chart-head"><div><h3 id="c4t"></h3><small id="c4s"></small></div><span class="ctype">LINE</span></div><canvas id="chartLine"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS MATRIX ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>SKILLS MATRIX</h2><span class="count" id="skillCount"></span></div>
+      <div class="skills" id="skills"></div>
+    </section>
+
+    <!-- ============ GANTT ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>CAREER GANTT CHART</h2><span class="count" id="ganttRange"></span></div>
+      <div class="gantt-scroll"><div class="gantt" id="gantt"></div></div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>EXPERIENCE LOG</h2><span class="count" id="expCount"></span></div>
+      <div class="table-scroll">
+        <table class="exp">
+          <thead><tr><th>ROLE</th><th>ORGANISATION</th><th>PERIOD</th><th>IMPACT</th></tr></thead>
+          <tbody id="expBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>PROJECT PORTFOLIO — HOVER TO FLIP</h2><span class="count" id="projCount"></span></div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- ============ AWARDS & CERTIFICATIONS ============ -->
+    <section class="panel reveal" id="credSection">
+      <div class="panel-head"><h2>AWARDS, CERTIFICATIONS &amp; ACTIVITIES</h2><span class="count" id="credCount"></span></div>
+      <ul class="creds" id="creds"></ul>
+    </section>
+
+    <!-- ============ REFERENCES ============ -->
+    <section class="panel reveal" id="refSection">
+      <div class="panel-head"><h2>LINKEDIN RECOMMENDATIONS — SUMMARISED</h2><span class="count" id="refCount"></span></div>
+      <div class="refs" id="refs"></div>
+      <a class="ref-link" id="refLink" target="_blank" rel="noopener">Read the full recommendations on LinkedIn ↗</a>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="panel reveal">
+      <div class="panel-head"><h2>CONTACT</h2></div>
+      <div class="contact">
+        <div>
+          <div class="tag">▸ CONTACT RECORD</div>
+          <ul class="contact-list" id="contactList"></ul>
+        </div>
+        <form id="contactForm" class="form">
+          <div class="tag">▸ SEND MESSAGE</div>
+          <label>FULL NAME<input name="name" required /></label>
+          <label>EMAIL ADDRESS<input name="email" type="email" required /></label>
+          <label>MESSAGE<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit">Send Message →</button>
+          <small class="form-note">Opens your email app with the message filled in.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
