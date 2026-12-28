@@ -6,7 +6,6 @@
   const fullName = `${D.firstName} ${D.lastName}`;
 
   // ---------- Basics ----------
-  document.title = `${fullName} — Portfolio`;
   $("crumbUser").textContent = D.username;
   $("badges").innerHTML =
     D.badges.map((b, i) => `<span class="pill ${i % 2 ? "cyan" : ""}">${esc(b)}</span>`).join("") +
@@ -107,7 +106,7 @@
         <h3>${esc(p.backTitle)}</h3>
         <p>${esc(p.desc)}</p>
         <div class="p-metrics">${p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join("")}
-          ${p.link ? `<a class="p-link" href="${esc(p.link)}" target="_blank" rel="noopener">Code ↗</a>` : ""}</div>
+          ${p.page ? `<a class="p-link" href="${esc(p.page)}">Case study →</a>` : p.link ? `<a class="p-link" href="${esc(p.link)}" target="_blank" rel="noopener">Code ↗</a>` : ""}</div>
       </div></div></div>`)
     .join("");
   // tap to flip on touch screens

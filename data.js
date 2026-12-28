@@ -140,6 +140,7 @@ const DATA = {
       backTitle: "Which valuable customers are about to leave?",
       desc: "Cleaned 1M+ retail transactions, grouped customers in SQL and backtested the rates to size the revenue at risk.",
       metrics: [["£1.44M", "AT RISK"], ["18%", "OF REVENUE"]],
+      page: "projects/customer-retention.html", // shown instead of the code link; the page links to the code
       link: "https://github.com/aditya-ksh/customer-retention-analysis",
     },
     {

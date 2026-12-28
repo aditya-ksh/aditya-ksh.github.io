@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Retention Case Study — Aditya Kshirsagar</title>
+  <meta name="description" content="Which valuable customers is an online retailer about to lose, and what is it worth? A case study in SQL, Python and Power BI." />
+  <link rel="canonical" href="https://aditya-ksh.github.io/projects/customer-retention.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="£1.44M at risk: a customer retention case study" />
+  <meta property="og:description" content="Which valuable customers is an online retailer about to lose, and who should it contact first? SQL, Python and Power BI." />
+  <meta property="og:url" content="https://aditya-ksh.github.io/projects/customer-retention.html" />
+  <meta property="og:image" content="https://aditya-ksh.github.io/images/preview-retention.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="case.css" />
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="crumb back" href="../index.html">← <b>Aditya Kshirsagar</b></a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main class="case">
+    <div class="tag">CASE STUDY · SQL · POWER BI</div>
+    <h1>Which valuable customers are about to leave?</h1>
+    <p class="lead">An online retailer wants to know which valuable customers it is about to lose, how much revenue is at stake, and who to contact first. I analysed two years of its transactions to find out.</p>
+
+    <div class="facts">
+      <div><b>£1.44M</b><span>expected to be lost over 12 months, 18% of known-customer revenue</span></div>
+      <div><b>74%</b><span>of revenue comes from the top 20% of customers</span></div>
+      <div><b>94</b><span>high-value customers to contact first</span></div>
+    </div>
+
+    <h2>The answer</h2>
+    <p>The largest loss comes from customers who still look healthy. High-value customers who order steadily account for <strong>£655K</strong> of the expected loss. They kept 88% of their revenue a year earlier, but the group is so large that the remaining 12% outweighs every other loss.</p>
+    <figure>
+      <a href="../images/retention-chart.png"><img src="../images/retention-chart.png" width="1800" height="945" alt="Bar charts for high-value customers. Expected loss: active £655K, fading £113K, slipping £59K, lapsed £108K. Revenue kept a year earlier: 88%, 45%, 56% and 5%." /></a>
+      <figcaption>High-value customers, by how recently and steadily they order.</figcaption>
+    </figure>
+
+    <h2>The early warning is falling spend</h2>
+    <p>High-value customers who were still ordering, but had placed under 35% of their annual spend in the latest six months, kept only <strong>45%</strong> of their revenue the next year. Waiting until customers go quiet is costly: of the 25 high-value customers with no order for over 180 days, only 4 ordered again within a year.</p>
+    <figure>
+      <a href="../images/retention-cohorts.jpg"><img src="../images/retention-cohorts.jpg" loading="lazy" width="1166" height="657" alt="Power BI page showing revenue kept by each high-value group, and a table of how many new customers order again each month." /></a>
+      <figcaption>Power BI report, retention page.</figcaption>
+    </figure>
+
+    <h2>How I worked it out</h2>
+    <ol class="steps">
+      <li><strong>Clean.</strong> 1,067,371 raw rows became 1,021,272. The two source sheets both covered 1 to 9 December 2010, so stacking them would have double-counted 22,523 rows.</li>
+      <li><strong>Group customers in SQL.</strong> By value (top 20%, next 40%, the rest) and by order activity: active, fading, slipping or lapsed.</li>
+      <li><strong>Backtest.</strong> I grouped customers as of December 2010, then measured what each group really spent over the next 12 months.</li>
+      <li><strong>Size the risk.</strong> I applied those observed rates to today's customers. A bootstrap gives a 95% range of £0.87M to £1.89M.</li>
+    </ol>
+    <figure>
+      <a href="../images/retention-overview.jpg"><img src="../images/retention-overview.jpg" loading="lazy" width="1166" height="657" alt="Power BI overview page with expected loss of £1.44M, revenue of £7.97M, loss by customer group and revenue by month." /></a>
+      <figcaption>Power BI report, overview page.</figcaption>
+    </figure>
+
+    <h2>What I recommend</h2>
+    <p>Act when spend falls, not when customers disappear. Approve a 90-day retention test aimed at high-value customers.</p>
+    <div class="table-scroll">
+      <table class="plan">
+        <thead><tr><th>Priority</th><th>Who</th><th>Customers</th><th>Expected loss</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>High value, fading or slipping</td><td>94</td><td>£173K</td><td>Personal contact from an account manager</td></tr>
+          <tr><td>2</td><td>High value, active</td><td>737</td><td>£655K</td><td>Monthly check for falling spend, then contact</td></tr>
+          <tr><td>3</td><td>High value, lapsed</td><td>18</td><td>£108K</td><td>One low-cost email, as few come back</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If contact recovered 20% of the priority 1 loss, the net benefit would be about £9.1K, and the campaign would break even at 6.8% recovered. That assumes a 40% margin and £50 per customer. The recovery rate, margin and cost are assumptions to replace with real figures.</p>
+    <figure>
+      <a href="../images/retention-action-plan.jpg"><img src="../images/retention-action-plan.jpg" loading="lazy" width="1166" height="657" alt="Power BI action plan page with a priority list of customers and sliders for recovery rate, margin and cost." /></a>
+      <figcaption>Power BI report, action plan page. The sliders let the business test its own assumptions.</figcaption>
+    </figure>
+
+    <h2>What this can't tell you</h2>
+    <ul class="limits">
+      <li>The rates come from one year of history, so a second year could look different.</li>
+      <li>13.6% of net revenue has no customer ID and is left out of the customer analysis.</li>
+      <li>It shows who tends to leave, not why, or whether contacting them works. That is why the recommendation is a controlled test.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/aditya-ksh/customer-retention-analysis" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+    <p class="source">Data: Chen, D. (2012), <a href="https://doi.org/10.24432/C5CG6D" target="_blank" rel="noopener">Online Retail II</a>, UCI Machine Learning Repository, CC BY 4.0. Cleaned and aggregated for this project.</p>
+  </main>
+
+  <script>
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const r = document.documentElement, t = r.dataset.theme;
+      const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      r.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", r.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

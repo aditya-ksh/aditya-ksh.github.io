@@ -15,6 +15,6 @@ Then open http://localhost:5500
 
 ## Deploy on GitHub Pages
 1. Create a public repo named `aditya-ksh.github.io`.
-2. Upload `index.html`, `style.css`, `script.js`, `data.js` and `Aditya_Kshirsagar_CV.pdf`.
+2. Push everything in this folder to `main`, including `projects/` and `images/`.
 3. Repo **Settings → Pages → Source: Deploy from a branch → `main` / root → Save**.
 4. After about a minute it's live at `https://aditya-ksh.github.io/`.
