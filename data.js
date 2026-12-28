@@ -4,8 +4,8 @@
 // =====================================================================
 const DATA = {
   username: "aditya-ksh",
-  firstName: "ADITYA",
-  lastName: "KSHIRSAGAR",
+  firstName: "Aditya",
+  lastName: "Kshirsagar",
   profileId: "BUSINESS ANALYST",
   role: "Business Analyst │ SQL · Power BI · Tableau · Python │ MSc Business Analytics",
   bio: "Business Analyst with three years' experience delivering technology and data projects, from requirements workshops through to UAT and go-live. I turn business needs into clear requirements that technical teams can build from, and work directly with the data in SQL, Power BI, Tableau and Python.",

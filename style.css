@@ -103,7 +103,7 @@ a { color: inherit; }
   color: var(--accent); border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
   padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
 }
-.name { font-size: clamp(40px, 6vw, 68px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.name { text-transform: uppercase; font-size: clamp(40px, 6vw, 68px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
 .grad {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
