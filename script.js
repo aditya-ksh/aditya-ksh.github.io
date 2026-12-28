@@ -15,6 +15,14 @@
   $("lastName").textContent = D.lastName;
   $("role").textContent = D.role;
   $("bio").textContent = D.bio;
+  $("heroLinks").innerHTML = [
+    ["LinkedIn", D.contact.linkedin && `https://${D.contact.linkedin}`, true],
+    ["GitHub", D.contact.github && `https://${D.contact.github}`, true],
+    ["Resume", D.resume, true],
+    ["Email", D.contact.email && `mailto:${D.contact.email}`, false],
+  ].filter((l) => l[1])
+    .map(([t, href, tab], i) => `<a class="hero-link${i ? "" : " primary"}" href="${esc(href)}"${tab ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`)
+    .join("");
   $("chips").innerHTML = D.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("");
   $("heroStats").innerHTML = D.heroStats
     .map((s) => `<div><b data-count="${s.value}" data-suffix="${esc(s.suffix)}">0</b><small>${esc(s.label)}</small></div>`)
