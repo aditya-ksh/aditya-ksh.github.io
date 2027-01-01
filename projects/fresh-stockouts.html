@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Grocery Stockouts Case Study — Aditya Kshirsagar</title>
+  <meta name="description" content="How much demand does a fresh grocery chain lose to empty shelves, and what should it fix first? A case study in SQL, Python, Power BI and process mapping." />
+  <link rel="canonical" href="https://aditya-ksh.github.io/projects/fresh-stockouts.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="1 in 5 units lost: a stockout case study" />
+  <meta property="og:description" content="How much demand does a fresh grocery chain lose to empty shelves, and what should it fix first? A case study in SQL, Python, Power BI and process mapping." />
+  <meta property="og:url" content="https://aditya-ksh.github.io/projects/fresh-stockouts.html" />
+  <meta property="og:image" content="https://aditya-ksh.github.io/images/preview-stockouts.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="case.css" />
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How much do empty shelves cost a fresh grocery chain? A stockout case study",
+  "url": "https://aditya-ksh.github.io/projects/fresh-stockouts.html",
+  "image": "https://aditya-ksh.github.io/images/preview-stockouts.png",
+  "datePublished": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "@id": "https://aditya-ksh.github.io/#person",
+    "name": "Aditya Kshirsagar",
+    "url": "https://aditya-ksh.github.io/"
+  }
+}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="crumb back" href="../index.html">← <b>Aditya Kshirsagar</b></a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main class="case">
+    <div class="tag">CASE STUDY · BUSINESS ANALYSIS · POWER BI</div>
+    <h1>How much do empty shelves cost a fresh grocery chain?</h1>
+    <p class="lead">After two years as a shift manager at Subway, I wanted to study a problem every food team knows: how much to prepare. I used 7.9 million rows of public data to measure what empty shelves cost, and what to fix first.</p>
+
+    <div class="facts">
+      <div><b>20–25%</b><span>of customer demand lost to stockouts (estimate)</span></div>
+      <div><b>12 of 348</b><span>products caused half of the loss in April to June 2025</span></div>
+      <div><b>24% less</b><span>forecast error than “same as last week”</span></div>
+    </div>
+
+    <h2>The answer</h2>
+    <p>It is a product problem, not a store problem. Just 12 products caused half of the lost demand in spring 2025, while it took 226 stores to reach the same half. Losses also build through the day: about 7% of demand is lost at 7am and about 40% at 9pm.</p>
+    <figure>
+      <a href="../images/stockouts-overview.jpg"><img src="../images/stockouts-overview.jpg" width="1163" height="658" alt="Power BI overview page. Lost demand 19.6% by the cautious estimate and 24.8% by the model. Products are out of stock 22.2% of the time. Losses rise from about 7% at 7:00 to about 40% at 21:00." /></a>
+      <figcaption>Power BI report, overview page.</figcaption>
+    </figure>
+
+    <h2>Two causes need two fixes</h2>
+    <p>For those 12 products, <strong>51%</strong> of the loss came from selling out before close. Another <strong>39%</strong> came from days when the shelf was empty from open to close, which was only 8% of days. Ordering more helps the first. It does nothing for the second.</p>
+    <figure>
+      <a href="../images/stockouts-fix-first.jpg"><img src="../images/stockouts-fix-first.jpg" loading="lazy" width="1163" height="658" alt="Power BI page listing the top 12 products by lost demand for April to June 2025, with detail tables for products and stores." /></a>
+      <figcaption>Power BI report, what to fix first. The list changes, so it uses recent months.</figcaption>
+    </figure>
+
+    <h2>How I worked it out</h2>
+    <ol class="steps">
+      <li><strong>Check the data.</strong> 7,869,549 rows from 1,057 stores, June 2023 to July 2025. No missing values or duplicates.</li>
+      <li><strong>Estimate lost demand in SQL.</strong> Nobody records what customers would have bought, so I compared each empty hour with similar hours when the product was in stock.</li>
+      <li><strong>Question the result.</strong> My first model put 25% of all losses on one product. It was stretching a busy morning into a full day, so I added a second, more cautious method and report both as a range.</li>
+      <li><strong>Test it.</strong> I hid sales I already knew and predicted them. Both methods came out about 8% too high in total.</li>
+      <li><strong>Forecast demand.</strong> On a final week the model had not seen, error was 28.6%, against 37.7% for “same as last week”.</li>
+    </ol>
+    <figure>
+      <a href="../images/stockouts-forecast.jpg"><img src="../images/stockouts-forecast.jpg" loading="lazy" width="1163" height="658" alt="Power BI forecast page. Forecast error is 28.6%, against 37.7% for same as last week. The demand forecast is 17% above actual sales." /></a>
+      <figcaption>Power BI report, forecast page. Demand sits above sales because empty shelves hide part of it.</figcaption>
+    </figure>
+
+    <h2>What I recommend</h2>
+    <p>Run a four-week pilot in about 30 stores, and compare them with similar stores that change nothing.</p>
+    <div class="table-scroll">
+      <table class="plan">
+        <thead><tr><th>Step</th><th>Change</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Order from forecast demand plus a safety margin</td><td>Past sales hide the demand that was missed</td></tr>
+          <tr><td>2</td><td>Check at opening that priority products are on the shelf</td><td>Catches products that would be empty all day</td></tr>
+          <tr><td>3</td><td>Check again at 14:00 and ask for a top-up</td><td>44% of the priority products’ loss falls between 15:00 and 20:00</td></tr>
+          <tr><td>4</td><td>Record waste, and update the product list monthly</td><td>Ordering more can mean throwing more away</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <a href="../images/stockouts-process.svg"><img src="../images/stockouts-process.svg" loading="lazy" width="1168" height="400" alt="Proposed process in four lanes. The forecast tool predicts demand and flags priority items, the planner approves the order, the supplier delivers, and the store checks at opening and at 14:00, asks for a top-up if needed, and records empty hours and waste." /></a>
+      <figcaption>Proposed process. Select the image to enlarge it.</figcaption>
+    </figure>
+    <p>If the pilot won back a quarter to a half of the lost demand for those 12 products, the chain would sell about 3% to 6% more units. That is a scenario, not a forecast.</p>
+
+    <h2>What this can’t tell you</h2>
+    <ul class="limits">
+      <li>Lost demand is an estimate. Some customers buy a substitute, so the true loss is smaller.</li>
+      <li>The data has no prices, costs or waste, so I can’t put a money value on it.</li>
+      <li>Products and stores are ID numbers only, and the forecast was tested on one week in July.</li>
+      <li>I had no access to the company. The process and requirements are proposals to check with real teams.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="btn primary" href="stockouts-recommendation.pdf" target="_blank" rel="noopener">Read the one-page recommendation (PDF)</a>
+      <a class="btn" href="stockouts-ba-pack.pdf" target="_blank" rel="noopener">See the full BA pack (PDF)</a>
+      <a class="btn" href="https://github.com/aditya-ksh/fresh-stockout-analysis" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+    <p class="source">Data: Dingdong-Inc (2026), <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-LT" target="_blank" rel="noopener">FreshRetailNet-LT</a>, Hugging Face, CC BY 4.0. Cleaned and aggregated for this project. Quantities are scaled by the publisher.</p>
+  </main>
+
+  <script>
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const r = document.documentElement, t = r.dataset.theme;
+      const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      r.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", r.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

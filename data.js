@@ -136,6 +136,14 @@ const DATA = {
 
   projects: [
     {
+      icon: "🥬", category: "BUSINESS ANALYSIS · POWER BI", title: "Fresh Grocery Stockouts & Demand Forecast", tags: ["SQL", "Python", "Power BI", "Process Mapping"],
+      backTitle: "How much do empty shelves cost?",
+      desc: "Estimated lost demand from 7.9M rows, forecast the next week, and turned it into process maps, requirements and a pilot plan.",
+      metrics: [["20–25%", "DEMAND LOST (EST.)"], ["12", "PRODUCTS = HALF"]],
+      page: "projects/fresh-stockouts.html",
+      link: "https://github.com/aditya-ksh/fresh-stockout-analysis",
+    },
+    {
       icon: "👥", category: "SQL · POWER BI", title: "Customer Retention & Revenue at Risk", tags: ["SQL", "Python", "Power BI", "Excel"],
       backTitle: "Which valuable customers are about to leave?",
       desc: "Cleaned 1M+ retail transactions, grouped customers in SQL and backtested the rates to size the revenue at risk.",

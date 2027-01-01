@@ -1,2 +1,4 @@
-.claude/
+.*/
 for-applications/
+# Working files for the stockouts project; the site uses copies in images/ and projects/
+fresh-stockout-analysis/
